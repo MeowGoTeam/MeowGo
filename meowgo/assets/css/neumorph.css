@@ -1,0 +1,71 @@
+/* Tema neumorfico MeowGo: solo colori già presenti nel progetto */
+:root{
+ --bg:#f5f0eb;--light:#fffdfa;--sand:#e6d5c3;--tan:#d4a373;--ink:#3d312a;--muted:#8c7a6b;
+ --brand:#b45309;--accent:#d97706;--danger:#dc2626;
+ --out:7px 7px 16px rgba(80,50,20,.1),-7px -7px 16px #fff;
+ --out-sm:4px 4px 9px rgba(80,50,20,.1),-4px -4px 9px #fff;
+ --in:inset 4px 4px 9px rgba(80,50,20,.1),inset -4px -4px 9px #fff;
+ --bs-body-bg:var(--bg);--bs-body-color:var(--ink);--bs-link-color-rgb:180,83,9;--bs-link-hover-color-rgb:146,64,14;
+}
+body{color:var(--ink)}
+.glass-card,.glass-card-calendar,.calendar-container,.badge-card,.modal-content,.ig-modal-content,.dropdown-menu,#garden-container-box{
+ background-color:var(--bg)!important;border:0!important;border-radius:22px!important;box-shadow:var(--out)!important;backdrop-filter:none;-webkit-backdrop-filter:none}
+.navbar-glass{background:var(--bg)!important;border:0!important;box-shadow:var(--out);backdrop-filter:none}
+#settings-sidebar{background:var(--bg)!important;border:0!important}
+.search-result-item,.sidebar-link,.badge-item,.calendar-day-cell,.list-group-item{
+ background-color:var(--bg);border:0!important;border-radius:15px!important;box-shadow:var(--out-sm)}
+.search-result-item:hover,.sidebar-link:hover,.calendar-day-cell:hover{background-color:var(--bg);box-shadow:var(--in)}
+.calendar-day-cell.empty{box-shadow:none;background:transparent}
+.calendar-day-cell.today{box-shadow:var(--in);outline:2px solid var(--accent)}
+.calendar-day-cell.has-events{box-shadow:var(--in)}
+.comment-bubble,.badge-icon-box{background:var(--bg);box-shadow:var(--in)}
+.form-control,.form-select,.input-group-text{
+ background-color:var(--bg)!important;color:var(--ink);border:0!important;border-radius:15px;box-shadow:var(--in)!important}
+.form-control::placeholder{color:var(--muted)}
+.form-floating>label::after{background:transparent!important}
+.input-group{box-shadow:var(--in);border-radius:15px}
+.input-group>*{box-shadow:none!important}
+.btn:not(.btn-link,.btn-close){border-radius:16px;box-shadow:var(--out-sm)!important;border:0}
+.btn.rounded-pill{border-radius:50rem}
+.icon-btn-action{border-radius:15px!important}
+.btn:not(.btn-link,.btn-close):active,.btn.active{box-shadow:inset 3px 3px 7px rgba(80,50,20,.25)!important}
+.btn-earth,.btn-primary,.btn-warning{background:linear-gradient(45deg,#88502f,#b45309)!important;color:#fff!important}
+.btn-earth:hover,.btn-primary:hover,.btn-warning:hover{background:linear-gradient(45deg,#6e3f23,#92400e)!important}
+.btn-secondary,.btn-light,.btn-outline-secondary,.btn-outline-primary,.btn-outline-dark{background:var(--bg)!important;color:var(--ink)!important}
+.btn-outline-danger{background:var(--bg);color:var(--danger)}
+.btn-outline-danger:hover,.btn-danger{background:var(--danger)!important;color:#fff!important}
+.nav-link:hover,.nav-link.active{color:var(--brand)!important}
+.text-primary,.text-warning{color:var(--brand)!important}
+.text-muted,.text-secondary,.form-text{color:var(--muted)!important}
+.badge.bg-primary,.badge.bg-warning{background:var(--accent)!important;color:#fff!important}
+.cat-post-img,.grid-thumbnail,.my-post-thumb{border-radius:16px}
+.form-check-input:checked{background-color:var(--brand);border-color:var(--brand)}
+.progress{background:var(--bg);box-shadow:var(--in)}.progress-bar{background:var(--brand)}
+:focus-visible,.form-control:focus{outline:2px solid var(--accent)!important;outline-offset:2px}
+*{scrollbar-color:var(--tan) var(--bg)}
+::selection{background:var(--sand);color:var(--ink)}
+
+/* Cliccabili: in rilievo a riposo, affondano al passaggio e al tocco */
+:root{--press:inset 4px 4px 9px rgba(80,50,20,.25),inset -3px -3px 8px rgba(255,255,255,.6)}
+.btn-like,.btn-comment,.btn-share,.navbar-toggler,.nav-link,.auth-toggle-btn,.ig-nav-btn,.dropdown-item,button:not([class]){
+ border:0;border-radius:14px!important;box-shadow:var(--out-sm);text-decoration:none}
+.btn-like,.btn-comment,.btn-share{padding:6px 12px!important;box-shadow:var(--out-sm)!important}
+.btn,button,.nav-link,.sidebar-link,.search-result-item,.calendar-day-cell,.dropdown-item,.navbar-brand,.grid-thumbnail,.my-post-thumb,[onclick]{
+ cursor:pointer;transition:box-shadow .15s,transform .15s,filter .15s}
+.calendar-day-cell.empty{cursor:default}
+:is(.btn,button,.nav-link,.sidebar-link,.search-result-item,.calendar-day-cell:not(.empty),.dropdown-item,.navbar-brand,[onclick]:not(img,.ig-modal-overlay,.modal)):not(:disabled):active{
+ box-shadow:var(--press)!important;transform:translateY(1px)}
+:is(.grid-thumbnail,.my-post-thumb,img[onclick]):active{transform:scale(.96)!important;filter:brightness(.9)}
+@media (hover:hover){
+ :is(.btn,button,.nav-link,.sidebar-link,.search-result-item,.calendar-day-cell:not(.empty),.dropdown-item,.navbar-brand,[onclick]:not(img,.ig-modal-overlay,.modal)):not(:disabled):hover{
+  box-shadow:var(--press)!important;transform:translateY(1px)}
+ :is(.grid-thumbnail,.my-post-thumb,img[onclick]):hover{transform:scale(.96)!important;filter:brightness(.9)}
+}
+
+/* Allega file */
+input[type=file]{width:100%;padding:8px!important;line-height:2.2;cursor:pointer;color:var(--muted);
+ background:var(--bg);border-radius:18px!important;box-shadow:var(--in)}
+input[type=file]::file-selector-button{
+ margin:0 14px 0 0!important;padding:6px 18px!important;border:0!important;border-radius:13px;cursor:pointer;
+ background:var(--bg)!important;color:var(--brand)!important;font-weight:700;box-shadow:var(--out-sm);transition:box-shadow .15s}
+input[type=file]:hover::file-selector-button,input[type=file]:active::file-selector-button{box-shadow:var(--press)}
