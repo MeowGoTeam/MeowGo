@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Pagina non trovata | MeowGo</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #EFE6D8;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: #3D352E;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* Navbar superiore semplificata */
+        .header {
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            padding: 0 8px;
+        }
+
+        .brand {
+            font-size: 24px;
+            font-weight: 800;
+            color: #3D352E;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .brand span {
+            color: #B45F16;
+        }
+
+        .status-pill {
+            background-color: #FAF6F0;
+            color: #B45F16;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            box-shadow: 4px 4px 10px rgba(176, 152, 128, 0.25), -4px -4px 10px #FFFFFF;
+        }
+
+        /* Card Principale Neumorfica */
+        .card {
+            width: 100%;
+            max-width: 480px;
+            background-color: #FAF6F0;
+            border-radius: 28px;
+            padding: 40px 28px;
+            text-align: center;
+            box-shadow: 0 12px 30px rgba(176, 152, 128, 0.28), 0 4px 10px rgba(255, 255, 255, 0.8) inset;
+            border: 1px solid #FFFFFF;
+        }
+
+        /* Cerchio icona gatto in rilievo */
+        .icon-circle {
+            width: 88px;
+            height: 88px;
+            margin: 0 auto 22px;
+            background-color: #FAF6F0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            box-shadow: 6px 6px 14px rgba(176, 152, 128, 0.28), -6px -6px 14px #FFFFFF;
+        }
+
+        .error-code {
+            font-size: 64px;
+            font-weight: 900;
+            color: #B45F16;
+            line-height: 1;
+            letter-spacing: -2px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 0px #FFFFFF;
+        }
+
+        h1 {
+            font-size: 22px;
+            font-weight: 800;
+            color: #2D2620;
+            margin-bottom: 12px;
+        }
+
+        p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #6E655D;
+            margin-bottom: 24px;
+        }
+
+        /* Box interno scavato (inset) */
+        .hint-box {
+            background-color: #FAF6F0;
+            border-radius: 18px;
+            padding: 16px 18px;
+            margin-bottom: 28px;
+            box-shadow: inset 3px 3px 7px rgba(176, 152, 128, 0.22), inset -3px -3px 7px #FFFFFF;
+            font-size: 13px;
+            color: #5C534B;
+            line-height: 1.5;
+        }
+
+        .hint-box strong {
+            color: #B45F16;
+        }
+
+        /* Barra XP decorativa */
+        .progress-wrap {
+            margin-bottom: 28px;
+            text-align: left;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 700;
+            color: #8A7A6B;
+            margin-bottom: 6px;
+        }
+
+        .progress-label span:last-child {
+            color: #B45F16;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background-color: #EFE6D8;
+            border-radius: 10px;
+            box-shadow: inset 2px 2px 4px rgba(176, 152, 128, 0.3), inset -2px -2px 4px #FFFFFF;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 15%;
+            height: 100%;
+            background-color: #B45F16;
+            border-radius: 10px;
+        }
+
+        /* Pulsante CTA principale */
+        .btn-primary {
+            display: inline-block;
+            width: 100%;
+            background-color: #B45F16;
+            color: #FFFFFF;
+            font-size: 15px;
+            font-weight: 700;
+            text-decoration: none;
+            padding: 14px 24px;
+            border-radius: 30px;
+            box-shadow: 0 6px 15px rgba(180, 95, 22, 0.32);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(180, 95, 22, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        /* Pulsante secondario morbido */
+        .btn-secondary {
+            display: inline-block;
+            margin-top: 14px;
+            color: #8A7A6B;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: color 0.15s ease;
+        }
+
+        .btn-secondary:hover {
+            color: #B45F16;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <a href="https://meowgo.it" class="brand">
+            🐱 <div><span>Meow</span>Go</div>
+        </a>
+        <div class="status-pill">Errore 404</div>
+    </div>
+
+    <!-- Card 404 -->
+    <div class="card">
+        <div class="icon-circle">🐾</div>
+        <div class="error-code">404</div>
+        <h1>Oops! Il gatto è scappato</h1>
+        <p>
+            La pagina che stai cercando non esiste, è stata spostata oppure si è nascosta dietro il divano.
+        </p>
+
+        <div class="hint-box">
+            <strong>Badge segreto non trovato:</strong> questa strada non dà XP, ma puoi tornare subito alla home per continuare la caccia!
+        </div>
+
+        <div class="progress-wrap">
+            <div class="progress-label">
+                <span>Segnale ritrovato</span>
+                <span>0 / 100 XP</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill"></div>
+            </div>
+        </div>
+
+        <a href="https://meowgo.it" class="btn-primary">Torna alla Home di MeowGo</a>
+        <br>
+        <a href="javascript:history.back()" class="btn-secondary">← Torna alla pagina precedente</a>
+    </div>
+
+</body>
+</html>
